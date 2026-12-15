@@ -47,14 +47,17 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 @media print{ .js .reveal{ opacity:1; transform:none; transition:none; } }
 /* ===== /sample_base ===== */
 
-/* 소미담 평촌점 · 「Bojagi Gift Room」 — 흰 선물 상자 + 보자기 보석색(자주 · 남색 · 분홍 · 연초록) · 로고 갈색 선 그림(벡터) · DM Serif Display 영문 제목 · Josefin Sans 라벨 · 주문은 남색 판 · 모서리 2px */
+/* 소미담 평촌점 · 「Mosi Jogakbo 모시 조각보」 — 미색 · 모시 3단계 조각을 이음선(바탕 틈 3px)으로 잇고 조각 안쪽 바늘땀 점선 · 색은 사진 속 보자기가 담당 · 칸 색은 사진에서 뽑아 탁하게(말린 장미 1 · 쪽 1) · 60 미색 / 30 사진 / 10 색 · 천 결 그레인 · 로고 갈색 선 그림 · DM Serif Display · Josefin Sans · 모서리 2px */
 @font-face{ font-family:"SD Ko"; src:url("sd-pretendard.woff2") format("woff2"); font-weight:300 700; font-display:swap; }
 @font-face{ font-family:"SD Serif"; src:url("sd-dmserif.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
 @font-face{ font-family:"SD Sans"; src:url("sd-josefin.woff2") format("woff2"); font-weight:400 600; font-style:normal; font-display:swap; }
 :root{
-  --white:#FFFFFF; --cream:#F7F4F1; --line:#E7DED7; --line2:#D6C9BF;
-  --ink:#3B2A20; --body:#4D4039; --mute:#6F625A; --brown:#8A4E30; --logo:#A0613E;
-  --plum:#7E2340; --navy:#283A5E; --rose:#E9B9BD; --sage:#A8BBA6; --navy-sub:#C9D3E6;
+  --white:#FBF9F5; --cream:#F3EEE6; --mosi1:#ECE4D9; --mosi2:#E3D8CA; --rosep:#D8BDB8; --seam:#D3C7B8;
+  --line:#E3D9CC; --line2:#D3C7B8;
+  --ink:#3B2A20; --body:#4D4039; --mute:#665850; --brown:#8A4E30; --logo:#A0613E;
+  --plum:#7E4E51; --navy:#2F3A4A; --rose:#D9B8B3; --navy-sub:#C9D0DA;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --weave:repeating-linear-gradient(0deg, rgba(59,42,32,.022) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(59,42,32,.018) 0 1px, transparent 1px 4px);
   --ko:"SD Ko",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --serif:"SD Serif","SD Ko",-apple-system,"Malgun Gothic",sans-serif;
   --sans:"SD Sans","SD Ko",-apple-system,"Malgun Gothic",sans-serif;
@@ -88,9 +91,27 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 .site-head .cta{ min-height:42px; padding:0 18px; font-size:.9rem; }
 .snav{ display:none; }
 
-/* 히어로 — 글 | 보자기 4장 */
-.hero{ padding:clamp(24px,4vw,56px) 0 clamp(56px,7vw,96px); background:var(--cream); }
-.hero .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(28px,4vw,64px); align-items:center; }
+/* 조각보 — 판 바탕색이 이음선(틈 3px) · 조각 안쪽 바늘땀 점선 · 천 결 */
+.jgb{ display:grid; gap:3px; padding:3px; background:var(--seam); border-radius:var(--r); }
+.pt{ position:relative; min-width:0; background-color:var(--pc,var(--mosi1)); background-image:var(--grain), var(--weave); }
+.pt::after{ content:""; position:absolute; inset:7px; border:1px dashed rgba(59,42,32,.2); pointer-events:none; z-index:2; }
+.pt.ph{ overflow:hidden; min-height:140px; }
+.pt.ph::after{ border-color:rgba(251,249,245,.6); }
+.pt.ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.pt.ph figcaption{ position:absolute; left:14px; bottom:14px; z-index:3; padding:3px 10px; background:rgba(251,249,245,.94); font-size:.95rem; font-weight:600; color:var(--ink); border-radius:var(--r); }
+.pt.tx{ display:flex; flex-direction:column; justify-content:flex-end; gap:2px; padding:20px 22px; min-height:120px; }
+.pt.tx li, .pt.tx span{ font-size:1rem; font-weight:600; line-height:1.55; color:var(--ink); }
+.pt.dark{ --pc:var(--navy); }
+.pt.dark::after{ border-color:rgba(251,249,245,.28); }
+.pt.dark li, .pt.dark span{ color:var(--white); }
+
+/* 히어로 — 조각보 판 */
+.hero{ padding:clamp(18px,3vw,40px) 0 clamp(56px,7vw,96px); background:var(--cream); }
+.hero .jgb{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hero .p-txt{ grid-column:1 / -1; padding:clamp(24px,3.6vw,52px); --pc:var(--white); }
+.hero .ph{ aspect-ratio:1/1; }
+.hero .p-a{ grid-column:1 / -1; aspect-ratio:4/3; }
+.hero .tx{ aspect-ratio:1/1; }
 .hero .kicker{ font-size:.95rem; font-weight:600; letter-spacing:.06em; color:var(--plum); }
 .hero h1{ margin-top:12px; display:flex; align-items:center; gap:clamp(14px,2vw,22px); color:var(--brown); }
 .hero h1 .mark{ height:clamp(84px,11vw,132px); width:auto; flex:none; }
@@ -101,30 +122,20 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 .hero .lead{ margin-top:clamp(22px,3vw,32px); font-size:clamp(1.15rem,2vw,1.45rem); font-weight:600; line-height:1.55; color:var(--ink); }
 .hero .sub{ margin-top:10px; font-size:1rem; color:var(--body); }
 .hero .btns{ margin-top:26px; }
-.collage{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.2vw,14px); }
-.collage img{ width:100%; object-fit:cover; border-radius:var(--r); }
-.collage .a, .collage .c{ aspect-ratio:1/1; }
-.collage .b, .collage .d{ aspect-ratio:4/5; }
-.collage .b{ margin-top:clamp(24px,5vw,56px); }
-.collage .c{ margin-top:calc(-1 * clamp(24px,5vw,56px)); align-self:start; }
 
-/* 선물 · 답례 */
+/* 선물 · 답례 — 조각보 판(사진 4 + 자리 이름 5) */
 .gift{ padding:clamp(88px,11vw,140px) 0; background:var(--white); }
-.cards{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.6vw,20px); margin-top:clamp(32px,4vw,52px); }
-.cards figure{ position:relative; }
-@media (max-width:767.98px){ .cards figure:first-child{ grid-column:1 / -1; } .cards figure:first-child img{ aspect-ratio:4/3; } }
-.cards img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.cards figcaption{ margin-top:10px; display:flex; align-items:center; gap:10px; font-size:1.05rem; font-weight:600; color:var(--ink); }
-.cards figcaption::before{ content:""; width:12px; height:12px; border-radius:var(--r); background:var(--c,var(--plum)); }
-.occ{ margin-top:clamp(40px,5vw,64px); padding-top:22px; border-top:1px solid var(--ink); }
-.occ h3{ font-size:1.05rem; font-weight:600; color:var(--ink); }
-.occ ul{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:12px; }
-.occ li{ padding:12px 0; border-bottom:1px solid var(--line); font-size:1rem; color:var(--ink); }
+.gift .jgb{ margin-top:clamp(32px,4vw,52px); grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(130px,auto);
+  grid-template-areas:"r r" "r r" "w c" "d c" "p p" "o b" "s b" "n n"; }
+.g-r{ grid-area:r; } .g-w{ grid-area:w; } .g-c{ grid-area:c; } .g-d{ grid-area:d; } .g-o{ grid-area:o; } .g-p{ grid-area:p; } .g-b{ grid-area:b; } .g-s{ grid-area:s; } .g-n{ grid-area:n; }
+.gift .g-p{ min-height:200px; }
 
 /* 크림떡 */
 .menu{ padding:clamp(88px,11vw,140px) 0; background:var(--cream); }
 .menu .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(36px,5vw,64px); margin-top:clamp(32px,4vw,52px); }
-.set{ display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:clamp(20px,2.6vw,32px); background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+.set{ display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:clamp(22px,2.8vw,34px); --pc:var(--white); border:3px solid var(--seam); border-radius:var(--r); }
+.set::after{ inset:9px; }
+.set > *{ position:relative; z-index:3; }
 .set img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
 .set .en{ font-family:var(--serif); font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.1; color:var(--plum); }
 .set h3{ margin-top:4px; font-size:1.3rem; font-weight:700; color:var(--ink); }
@@ -142,7 +153,7 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 .facts{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:24px; padding-top:16px; border-top:1px solid var(--line); font-weight:600; color:var(--brown); }
 
 /* 주문 — 남색 판 */
-.order{ padding:clamp(80px,10vw,128px) 0; background:var(--navy); color:var(--navy-sub); --focus:var(--white); }
+.order{ padding:clamp(80px,10vw,128px) 0; background-color:var(--navy); background-image:var(--grain); color:var(--navy-sub); --focus:var(--white); }
 .order :focus-visible{ outline-color:var(--white); }
 .order .label{ color:var(--rose); }
 .order .label::before{ background:var(--rose); }
@@ -187,22 +198,28 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 .quick a + a{ border-left:1px solid var(--line2); }
 .quick a.main{ background:var(--navy); color:var(--white); --focus:var(--plum); }
 
-@media (min-width:600px){
-  .occ ul{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:24px; }
-}
 @media (min-width:768px){
-  .cards{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .menu .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .menu .note{ grid-column:1 / -1; }
+  .gift .jgb{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:minmax(clamp(130px,13vw,190px),auto);
+    grid-template-areas:"r r w c" "r r d c" "o p p b" "s n n b"; }
+  .gift .g-p{ min-height:0; }
 }
 @media (min-width:900px){
   .quick{ display:none; }
-  .hero .grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
+  .hero .jgb{ grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(clamp(160px,15vw,220px),auto)); }
+  .hero .tx span{ font-size:1.08rem; }
+  .hero .p-txt{ grid-column:1 / 4; grid-row:1 / 4; display:flex; flex-direction:column; justify-content:center; }
+  .hero .p-a{ grid-column:4 / 6; grid-row:1 / 3; aspect-ratio:auto; }
+  .hero .p-b{ grid-column:6 / 7; grid-row:1 / 2; }
+  .hero .p-c{ grid-column:6 / 7; grid-row:2 / 4; }
+  .hero .p-d{ grid-column:4 / 5; grid-row:3 / 4; }
+  .hero .p-e{ grid-column:5 / 6; grid-row:3 / 4; }
+  .hero .ph, .hero .tx{ aspect-ratio:auto; }
   .story .grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
   .order .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(32px,5vw,72px); }
   .visit .grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); align-items:start; }
   .mapframe{ height:100%; min-height:440px; }
-  .occ ul{ grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media (min-width:900px) and (max-width:1199.98px){
   .hero .btns{ gap:8px; }
@@ -253,6 +270,8 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
   .hero .btn{ min-height:44px; }
 }
 @media (max-width:379.98px){
+  .pt.tx{ padding:16px 15px; }
+  .pt.tx li, .pt.tx span{ font-size:.94rem; }
   .logo .wm small{ display:none; }
   .snav{ gap:14px; padding:0 16px; }
   .snav a{ font-size:.84rem; }
@@ -287,8 +306,8 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="txt">
+      <div class="jgb">
+        <div class="pt p-txt">
           <p class="kicker">프리미엄 K-디저트 떡카페</p>
           <h1 id="hero-h"><svg class="mark" viewBox="0 0 371 544" aria-hidden="true" focusable="false"><use href="#sdmark"/></svg><span class="t"><span class="ko">소미담</span> <span class="en" lang="en">SOMIDAM</span> <span class="br">평촌점</span></span></h1>
           <p class="lead">선물세트 / 답례떡 / 단체간식 / 단체행사 예약 주문은 매장으로 전화 문의 <span class="nw">부탁드립니다.</span></p>
@@ -299,12 +318,11 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
             <a class="btn" href="https://m.place.naver.com/restaurant/1049925576/home" target="_blank" rel="noopener">네이버 플레이스</a>
           </div>
         </div>
-        <div class="collage">
-          <img class="a" src="sd-bojagi1.webp" alt="남색과 자주색 보자기로 감싼 선물 상자" width="800" height="800" fetchpriority="high" />
-          <img class="b" src="sd-bojagi3.webp" alt="분홍 · 빨강 · 남색 보자기 선물 상자들" width="800" height="1000" />
-          <img class="c" src="sd-bojagi2.webp" alt="자주색 오간자 보자기와 꽃 장식" width="800" height="800" loading="lazy" decoding="async" />
-          <img class="d" src="sd-bojagi4.webp" alt="자주색 보자기 장미 매듭 선물 상자" width="800" height="1000" loading="lazy" decoding="async" />
-        </div>
+        <figure class="pt ph p-a"><img src="sd-bojagi3.webp" alt="분홍 · 빨강 · 남색 보자기 선물 상자들" width="800" height="1000" fetchpriority="high" /></figure>
+        <div class="pt tx p-b" style="--pc:var(--rosep)"><span>선물용</span></div>
+        <figure class="pt ph p-c"><img src="sd-bojagi4.webp" alt="자주색 보자기 장미 매듭 선물 상자" width="800" height="1000" /></figure>
+        <figure class="pt ph p-d"><img src="sd-bojagi1.webp" alt="남색과 자주색 보자기로 감싼 선물 상자" width="800" height="800" loading="lazy" decoding="async" /></figure>
+        <div class="pt tx p-e" style="--pc:var(--mosi2)"><span>답례품</span></div>
       </div>
     </div>
   </section>
@@ -315,27 +333,16 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
         <p class="label" lang="en">Gift</p>
         <h2 class="sh" id="gift-h"><span class="en" lang="en">Gift &amp; Thanks</span><span class="ko">선물 · 답례</span></h2>
       </div>
-      <div class="cards reveal">
-        <figure style="--c:var(--plum)"><img src="sd-ribbon.webp" alt="빨간 리본을 묶은 흰 소미담 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>선물세트</figcaption></figure>
-        <figure style="--c:var(--navy)"><img src="sd-company.webp" alt="테이블 가득 쌓인 소미담 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>단체선물</figcaption></figure>
-        <figure style="--c:var(--sage)"><img src="sd-pack.webp" alt="개별 포장된 떡이 담긴 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>단체간식</figcaption></figure>
-      </div>
-      <div class="occ reveal">
-        <h3>이런 자리에</h3>
-        <ul>
-          <li>결혼답례</li>
-          <li>조의답례</li>
-          <li>돌떡 · 돌잔치떡</li>
-          <li>100일떡 · 백일떡</li>
-          <li>개업떡</li>
-          <li>승진선물</li>
-          <li>회사간식</li>
-          <li>단체행사</li>
-          <li>수능선물</li>
-          <li>어린이집선물</li>
-          <li><span class="nw">어린이생일떡 ·</span> <span class="nw">생일떡</span></li>
-          <li><span class="nw">명절선물 ·</span> <span class="nw">송편 ·</span> <span class="nw">추석선물</span></li>
-        </ul>
+      <div class="jgb reveal">
+        <figure class="pt ph g-r"><img src="sd-ribbon.webp" alt="빨간 리본을 묶은 흰 소미담 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>선물세트</figcaption></figure>
+        <ul class="pt tx g-w" style="--pc:var(--mosi2)"><li>결혼답례</li><li>조의답례</li></ul>
+        <figure class="pt ph g-c"><img src="sd-company.webp" alt="테이블 가득 쌓인 소미담 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>단체선물</figcaption></figure>
+        <ul class="pt tx g-d" style="--pc:var(--rosep)"><li><span class="nw">돌떡 ·</span> <span class="nw">돌잔치떡</span></li><li><span class="nw">100일떡 ·</span> <span class="nw">백일떡</span></li></ul>
+        <ul class="pt tx g-o" style="--pc:var(--mosi1)"><li>개업떡</li><li>승진선물</li><li>회사간식</li></ul>
+        <figure class="pt ph g-p"><img src="sd-pack.webp" alt="개별 포장된 떡이 담긴 상자" width="800" height="1000" loading="lazy" decoding="async" /><figcaption>단체간식</figcaption></figure>
+        <figure class="pt ph g-b"><img src="sd-bojagi2.webp" alt="자주색 오간자 보자기와 꽃 장식" width="800" height="800" loading="lazy" decoding="async" /><figcaption>선물용</figcaption></figure>
+        <ul class="pt tx g-s" style="--pc:var(--white)"><li>수능선물</li><li>어린이집선물</li><li><span class="nw">어린이생일떡 ·</span> <span class="nw">생일떡</span></li></ul>
+        <ul class="pt tx dark g-n"><li><span class="nw">명절선물 ·</span> <span class="nw">송편 ·</span> <span class="nw">추석선물</span></li><li>단체행사</li></ul>
       </div>
     </div>
   </section>
@@ -347,24 +354,24 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
         <h2 class="sh" id="menu-h"><span class="en" lang="en">Cream Tteok</span><span class="ko">크림떡 세트</span></h2>
       </div>
       <div class="grid">
-        <article class="set reveal">
+        <article class="pt set reveal">
           <img src="sd-cream.webp" alt="개별 포장된 크림떡이 줄지어 담긴 상자들" width="900" height="1125" loading="lazy" decoding="async" />
           <div>
             <p class="en" lang="en">Cream Tteok Set</p>
             <h3>크림떡세트</h3>
             <p class="price nw">20,000원</p>
             <p class="comp">소미담 크림떡 7종 구성</p>
-            <p class="list">옥수수크림떡 2봉, 고구마크림떡 2봉, 초코크림떡 2봉, 제주말차크림떡 2봉<br />우유크림떡 2봉, 밤크림떡 1봉, <span class="nw">딸기우유크림떡 1봉</span></p>
+            <p class="list"><span class="nw">옥수수크림떡 2봉,</span> <span class="nw">고구마크림떡 2봉,</span> <span class="nw">초코크림떡 2봉,</span> <span class="nw">제주말차크림떡 2봉</span><br /><span class="nw">우유크림떡 2봉,</span> <span class="nw">밤크림떡 1봉,</span> <span class="nw">딸기우유크림떡 1봉</span></p>
           </div>
         </article>
-        <article class="set reveal">
+        <article class="pt set reveal">
           <img src="sd-assort.webp" alt="흰 상자에 담긴 여러 가지 떡" width="900" height="1125" loading="lazy" decoding="async" />
           <div>
             <p class="en" lang="en">Creamy Set</p>
             <h3>크리미세트</h3>
             <p class="price nw">10,500원</p>
             <p class="comp">소미담 크림떡 인기상품 6종 구성</p>
-            <p class="list">딸기우유크림떡 1봉, 초코크림떡 1봉, 밤크림떡 1봉, 옥수수크림떡 1봉<br />고구마크림떡 1봉, <span class="nw">우유크림떡 1봉</span></p>
+            <p class="list"><span class="nw">딸기우유크림떡 1봉,</span> <span class="nw">초코크림떡 1봉,</span> <span class="nw">밤크림떡 1봉,</span> <span class="nw">옥수수크림떡 1봉</span><br /><span class="nw">고구마크림떡 1봉,</span> <span class="nw">우유크림떡 1봉</span></p>
           </div>
         </article>
         <div class="note reveal">
