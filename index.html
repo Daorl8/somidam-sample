@@ -136,7 +136,8 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 .set{ display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:clamp(22px,2.8vw,34px); --pc:var(--white); border:3px solid var(--seam); border-radius:var(--r); }
 .set::after{ inset:9px; }
 .set > *{ position:relative; z-index:3; }
-.set img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
+.set img{ width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r); }
+.set .pnote{ margin-top:10px; font-size:.8rem; color:var(--mute); }
 .set .en{ font-family:var(--serif); font-size:clamp(1.5rem,2.6vw,2rem); line-height:1.1; color:var(--plum); }
 .set h3{ margin-top:4px; font-size:1.3rem; font-weight:700; color:var(--ink); }
 .set .price{ margin-top:10px; font-size:1.5rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
@@ -148,7 +149,7 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
 /* 이야기 */
 .story{ padding:clamp(88px,11vw,140px) 0; background:var(--white); }
 .story .grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(36px,5vw,80px); align-items:center; }
-.story .ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
+.story .ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 0%; border-radius:var(--r); }
 .story .txt > p:not([class]){ margin-top:24px; font-size:clamp(1.08rem,1.7vw,1.25rem); font-weight:500; line-height:1.7; color:var(--ink); }
 .facts{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:24px; padding-top:16px; border-top:1px solid var(--line); font-weight:600; color:var(--brown); }
 
@@ -355,23 +356,25 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
       </div>
       <div class="grid">
         <article class="pt set reveal">
-          <img src="sd-cream.webp" alt="개별 포장된 크림떡이 줄지어 담긴 상자들" width="900" height="1125" loading="lazy" decoding="async" />
+          <img src="sd-cream.webp" alt="크림떡세트 상자 · 개별 포장 크림떡 12봉" width="1080" height="720" loading="lazy" decoding="async" />
           <div>
             <p class="en" lang="en">Cream Tteok Set</p>
             <h3>크림떡세트</h3>
             <p class="price nw">20,000원</p>
             <p class="comp">소미담 크림떡 7종 구성</p>
             <p class="list"><span class="nw">옥수수크림떡 2봉,</span> <span class="nw">고구마크림떡 2봉,</span> <span class="nw">초코크림떡 2봉,</span> <span class="nw">제주말차크림떡 2봉</span><br /><span class="nw">우유크림떡 2봉,</span> <span class="nw">밤크림떡 1봉,</span> <span class="nw">딸기우유크림떡 1봉</span></p>
+            <p class="pnote">* 본 이미지는 연출된 이미지로 실제와 다를 수 있습니다</p>
           </div>
         </article>
         <article class="pt set reveal">
-          <img src="sd-assort.webp" alt="흰 상자에 담긴 여러 가지 떡" width="900" height="1125" loading="lazy" decoding="async" />
+          <img src="sd-assort.webp" alt="크리미세트 창 상자 · 개별 포장 크림떡 6봉" width="1080" height="720" loading="lazy" decoding="async" />
           <div>
             <p class="en" lang="en">Creamy Set</p>
             <h3>크리미세트</h3>
             <p class="price nw">10,500원</p>
             <p class="comp">소미담 크림떡 인기상품 6종 구성</p>
             <p class="list"><span class="nw">딸기우유크림떡 1봉,</span> <span class="nw">초코크림떡 1봉,</span> <span class="nw">밤크림떡 1봉,</span> <span class="nw">옥수수크림떡 1봉</span><br /><span class="nw">고구마크림떡 1봉,</span> <span class="nw">우유크림떡 1봉</span></p>
+            <p class="pnote">* 본 이미지는 연출된 이미지로 실제와 다를 수 있습니다</p>
           </div>
         </article>
         <div class="note reveal">
@@ -389,7 +392,7 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
         <div class="txt reveal">
           <p class="label" lang="en">Story</p>
           <h2 class="sh" id="story-h"><span class="en" lang="en">Somidam</span><span class="ko">소미담 이야기</span></h2>
-          <p>저희 소미담은 3대를 걸쳐 내려온 30년 떡 장인이 만든 프리미엄 K-디저트 카페입니다. HACCP 인증을 받은 떡 생산 설비에서 엄격한 품질 관리 기준에 따라 정성을 다해 <span class="nw">만들고 있습니다.</span></p>
+          <p>저희 소미담은 3대를 걸쳐 내려온 30년 떡 장인이 만든 프리미엄 <span class="nw">K-디저트</span> 카페입니다. HACCP 인증을 받은 떡 생산 설비에서 엄격한 품질 관리 기준에 따라 정성을 다해 <span class="nw">만들고 있습니다.</span></p>
           <p class="facts"><span>주차가능</span><span>단체석완비</span></p>
         </div>
       </div>
@@ -406,12 +409,10 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
         <div class="tel reveal">
           <p class="k">매장 전화</p>
           <a href="tel:050713851856">0507-1385-1856</a>
-          <p>선물세트 / 답례떡 / 단체간식 / 단체행사 예약 주문은 매장으로 전화 문의 <span class="nw">부탁드립니다.</span></p>
         </div>
         <div class="tel reveal">
           <p class="k">당일문의 | 예약주문</p>
           <a href="tel:01081991302">010.8199.1302</a>
-          <p>휴무일 답례 픽업 및 전화상담 <span class="nw">가능:)</span></p>
         </div>
       </div>
     </div>
@@ -437,7 +438,7 @@ body{ background:var(--white); color:var(--body); font-family:var(--ko); font-si
               <li><span>금</span><span><span class="nw">08:00 - 20:00</span><small>19:30 라스트오더</small></span></li>
               <li><span>토</span><span>정기휴무 <span class="nw">(매주 토요일)</span></span></li>
               <li><span>일</span><span><span class="nw">09:00 - 18:00</span><small>17:30 라스트오더</small></span></li>
-            </ul><p class="note"><span class="nw">12/25 ,</span> <span class="nw">01/01 휴무</span></p></dd></div>
+            </ul><p class="note"><span class="nw">12/25 ,</span> <span class="nw">01/01 휴무</span></p><p class="note">- 휴무일 답례 픽업 및 전화상담 <span class="nw">가능:)</span></p></dd></div>
             <div><dt>전화</dt><dd><a class="nw" href="tel:050713851856">0507-1385-1856</a></dd></div>
           </dl>
           <div class="btns">
